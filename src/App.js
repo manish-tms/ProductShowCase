@@ -1,23 +1,23 @@
-import logo from './logo.svg';
 import './App.css';
+import ProductCard from './components/ProductCard/ProductCard';
+import { products } from './Data/Products';
 
 function App() {
+
+
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+      <header>
+        <h1>Product Showcase</h1>
+        <p>Discover our latest products and special offers!</p>
       </header>
+
+      <main className="product-grid">
+        {products.map(product => (
+          <ProductCard key={product.id} {...product} />
+        ))}
+      </main>
     </div>
   );
 }
